@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MyZina – Gâteaux Traditionnels</title>
+  <link rel="icon" href="IMG_7731.jpeg" type="image/jpeg"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Nunito:wght@300;400;600&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ── Variables ───────────────────────────── */
+    :root {
+      --bg:     #fdf8f1;
+      --cream:  #f5ead8;
+      --gold:   #c8954a;
+      --gold2:  #e4b87a;
+      --brown:  #5c2d0e;
+      --brown2: #3e1a06;
+      --text:   #2d1a0a;
+      --muted:  #8a6a4a;
+      --white:  #ffffff;
+      --t:      .35s ease;
+    }
+
+    /* ── Reset ───────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg); color: var(--text);
+      overflow-x: hidden; transition: font-family .3s;
+    }
+    /* Arabic body font */
+    html[lang="ar"] body { font-family: 'Tajawal', sans-serif; }
+    html[lang="ar"] .hero-title,
+    html[lang="ar"] .sec-title,
+    html[lang="ar"] .slide-title { font-family: 'Tajawal', sans-serif; font-weight: 700; }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ── Buttons ─────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 28px; border-radius: 50px;
+      font-size: .88rem; font-weight: 600; letter-spacing: .04em;
+      cursor: pointer; border: none;
+      transition: transform var(--t), box-shadow var(--t), background var(--t);
+    }
+    html[lang="ar"] .btn { font-family: 'Tajawal', sans-serif; letter-spacing: 0; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold { background: var(--gold); color: #fff; box-shadow: 0 6px 20px rgba(200,149,74,.35); }
+    .btn-gold:hover { background: #b8832e; }
+
+    /* ── Scroll reveal ───────────────────────── */
+    .sr { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+    .sr.show { opacity: 1; transform: none; }
+
+    /* ════════════════════════════════════════
+       LANGUAGE SWITCHER
+    ════════════════════════════════════════ */
+    #lang-bar {
+      display: flex; justify-content: flex-end; align-items: center;
+      padding: 6px 6vw; background: var(--brown2);
+      gap: 6px;
+    }
+    html[lang="ar"] #lang-bar { justify-content: flex-start; }
+    .lang-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 14px; border-radius: 20px; border: none;
+      font-size: .76rem; font-weight: 700; cursor: pointer;
+      transition: background var(--t), color var(--t);
+      letter-spacing: .05em;
+    }
+    .lang-btn.active { background: var(--gold); color: #fff; }
+    .lang-btn:not(.active) { background: rgba(255,255,255,.10); color: rgba(255,255,255,.60); }
+    .lang-btn:not(.active):hover { background: rgba(255,255,255,.18); color: #fff; }
+
+    /* ════════════════════════════════════════
+       NAVBAR
+    ════════════════════════════════════════ */
+    #nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6vw; height: 66px;
+      background: rgba(253,248,241,.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200,149,74,.18);
+      transition: box-shadow var(--t);
+    }
+    #nav.scrolled { box-shadow: 0 2px 20px rgba(92,45,14,.10); }
+    .nav-logo { height: 40px; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      font-size: .82rem; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--brown);
+      position: relative; padding-bottom: 2px;
+    }
+    html[lang="ar"] .nav-links a { letter-spacing: 0; font-size: .9rem; text-transform: none; }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px; border-radius: 2px;
+      background: var(--gold); transition: width var(--t);
+    }
+    html[lang="ar"] .nav-links a::after { left: auto; right: 0; }
+    .nav-links a:hover::after { width: 100%; }
+    .ham { display: none; font-size: 1.3rem; color: var(--brown); cursor: pointer; background: none; border: none; }
+    .mobile-nav {
+      display: none; flex-direction: column;
+      background: var(--bg); border-bottom: 1px solid rgba(200,149,74,.15);
+      position: sticky; top: 66px; z-index: 99;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      padding: 13px 6vw; font-size: .9rem; font-weight: 600;
+      color: var(--brown); border-bottom: 1px solid rgba(200,149,74,.10);
+    }
+    @media(max-width: 640px) {
+      .nav-links { display: none; }
+      .ham { display: block; }
+    }
+
+    /* ════════════════════════════════════════
+       HERO
+    ════════════════════════════════════════ */
+    #hero {
+      position: relative; overflow: hidden;
+      padding: 80px 6vw 90px;
+      background: linear-gradient(135deg, var(--cream) 0%, #faecd6 100%);
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    #hero::before, #hero::after {
+      content: ''; position: absolute; border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,149,74,.12), transparent 70%);
+      pointer-events: none;
+    }
+    #hero::before { width: 500px; height: 500px; top: -180px; right: -120px; }
+    #hero::after  { width: 400px; height: 400px; bottom: -160px; left: -100px; }
+    .hero-logo {
+      height: 90px; margin-bottom: 32px;
+      opacity: 0; transform: scale(.9);
+      animation: fadeScale .9s ease .2s forwards;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 700;
+      color: var(--brown2); line-height: 1.2; margin-bottom: 16px;
+      position: relative; z-index: 1;
+      opacity: 0; animation: fadeUp .9s ease .4s forwards;
+    }
+    .hero-title span { color: var(--gold); font-style: italic; }
+    html[lang="ar"] .hero-title span { font-style: normal; }
+    .hero-sub {
+      font-size: clamp(.9rem, 2.5vw, 1.1rem); color: var(--muted);
+      max-width: 500px; line-height: 1.85; margin-bottom: 38px; z-index: 1;
+      opacity: 0; animation: fadeUp .9s ease .56s forwards;
+    }
+    .hero-btn { opacity: 0; animation: fadeUp .9s ease .7s forwards; z-index: 1; }
+    @keyframes fadeUp   { to { opacity: 1; transform: none; } }
+    @keyframes fadeScale{ to { opacity: 1; transform: scale(1); } }
+
+    .wave-divider { display: block; width: 100%; margin-top: -2px; line-height: 0; }
+    .wave-divider svg { display: block; }
+
+    /* ════════════════════════════════════════
+       SECTION HEADERS
+    ════════════════════════════════════════ */
+    .sec-head { text-align: center; margin-bottom: 44px; }
+    .sec-label {
+      display: block; font-size: .72rem; letter-spacing: .26em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 8px;
+    }
+    html[lang="ar"] .sec-label { letter-spacing: 0; font-size: .85rem; text-transform: none; }
+    .sec-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 4vw, 2.6rem); font-weight: 700;
+      color: var(--brown2); line-height: 1.25;
+    }
+    .sec-rule { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 14px; }
+    .sec-rule span { color: var(--gold); font-size: .9rem; }
+    .sec-rule::before, .sec-rule::after { content: ''; display: block; width: 48px; height: 1px; background: var(--gold2); }
+
+    /* ════════════════════════════════════════
+       SLIDER
+    ════════════════════════════════════════ */
+    #best { padding: 80px 6vw; background: var(--bg); }
+    .slider-outer {
+      position: relative; max-width: 900px; margin: 0 auto;
+      overflow: hidden; border-radius: 22px;
+      box-shadow: 0 8px 40px rgba(92,45,14,.13);
+    }
+    .slides-track { display: flex; transition: transform .65s cubic-bezier(.4,0,.2,1); }
+    .slide {
+      min-width: 100%; height: 400px; position: relative;
+      display: flex; align-items: flex-end;
+    }
+    .slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .slide-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(0deg, rgba(62,26,6,.80) 0%, rgba(62,26,6,.08) 60%);
+    }
+    .slide-body { position: relative; z-index: 2; padding: 32px 36px; width: 100%; }
+    html[lang="ar"] .slide-body { text-align: right; }
+    .slide-tag {
+      display: inline-block; margin-bottom: 8px;
+      background: var(--gold); color: #fff;
+      padding: 3px 13px; border-radius: 20px;
+      font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 600;
+    }
+    html[lang="ar"] .slide-tag { letter-spacing: 0; font-size: .8rem; text-transform: none; font-family: 'Tajawal', sans-serif; }
+    .slide-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3.5vw, 2.1rem); color: #fff; margin-bottom: 8px;
+    }
+    .slide-desc { color: rgba(255,255,255,.72); font-size: .88rem; margin-bottom: 20px; max-width: 420px; }
+    html[lang="ar"] .slide-desc { max-width: 100%; }
+    .slide-cta {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(255,255,255,.15); backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,.35); color: #fff;
+      padding: 9px 22px; border-radius: 30px; font-size: .8rem; font-weight: 600;
+      letter-spacing: .06em; transition: background var(--t);
+    }
+    html[lang="ar"] .slide-cta { letter-spacing: 0; font-family: 'Tajawal', sans-serif; }
+    .slide-cta:hover { background: var(--gold); border-color: var(--gold); }
+    .sl-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      z-index: 10; width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,.18); backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,.28); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: .9rem; transition: background var(--t);
+    }
+    .sl-arrow:hover { background: var(--gold); }
+    .sl-prev { left: 14px; }
+    .sl-next { right: 14px; }
+    .sl-dots {
+      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 7px; z-index: 10;
+    }
+    .sl-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: rgba(255,255,255,.4); border: none; cursor: pointer;
+      transition: background var(--t), transform var(--t);
+    }
+    .sl-dot.on { background: var(--gold); transform: scale(1.35); }
+    @media(max-width: 560px) {
+      .slide { height: 320px; }
+      .slide-body { padding: 22px; }
+    }
+
+    /* ════════════════════════════════════════
+       SOCIAL
+    ════════════════════════════════════════ */
+    #social {
+      padding: 80px 6vw;
+      background: linear-gradient(160deg, var(--cream) 0%, #f9e8cc 100%);
+    }
+    .social-grid { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; max-width: 660px; margin: 0 auto; }
+    .soc-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 13px 26px; border-radius: 50px;
+      font-size: .86rem; font-weight: 600; letter-spacing: .04em;
+      transition: transform var(--t), box-shadow var(--t);
+      box-shadow: 0 3px 14px rgba(92,45,14,.10);
+    }
+    html[lang="ar"] .soc-btn { font-family: 'Tajawal', sans-serif; letter-spacing: 0; }
+    .soc-btn:hover { transform: translateY(-3px) scale(1.03); }
+    .soc-btn i { font-size: 1.05rem; }
+    .sb-ig  { background: linear-gradient(135deg,#feda77,#f58529,#dd2a7b,#8134af); color:#fff; }
+    .sb-tt  { background: #111; color: #fff; }
+    .sb-wa  { background: #25d366; color: #fff; box-shadow: 0 3px 18px rgba(37,211,102,.30); }
+    .sb-web { background: var(--brown); color: #fff; }
+    .sb-ph  { background: var(--gold); color: #fff; }
+
+    /* ════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════ */
+    footer {
+      background: var(--brown2); color: rgba(255,255,255,.65);
+      padding: 40px 6vw 28px; text-align: center;
+    }
+    .ft-logo { height: 38px; margin: 0 auto 18px; filter: brightness(0) invert(1) opacity(.75); }
+    .ft-links { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+    .ft-links a {
+      font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
+      color: rgba(255,255,255,.45); transition: color var(--t);
+    }
+    html[lang="ar"] .ft-links a { letter-spacing: 0; font-size: .88rem; text-transform: none; font-family: 'Tajawal', sans-serif; }
+    .ft-links a:hover { color: var(--gold2); }
+    .ft-social { display: flex; gap: 12px; justify-content: center; margin-bottom: 20px; }
+    .ft-social a {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(200,149,74,.22);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.45); font-size: .82rem;
+      transition: background var(--t), color var(--t);
+    }
+    .ft-social a:hover { background: var(--gold); color: #fff; }
+    .ft-copy { font-size: .76rem; color: rgba(255,255,255,.28); }
+    .ft-copy em { color: var(--gold2); font-style: normal; }
+    html[lang="ar"] .ft-copy { font-family: 'Tajawal', sans-serif; font-size: .86rem; }
+
+    /* ════════════════════════════════════════
+       FLOATING WHATSAPP
+    ════════════════════════════════════════ */
+    #wa-fab {
+      position: fixed; bottom: 24px; right: 24px; z-index: 500;
+      width: 54px; height: 54px; border-radius: 50%;
+      background: #25d366; color: #fff; font-size: 1.5rem;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,.40);
+      transition: transform var(--t), box-shadow var(--t);
+      animation: waPop .4s cubic-bezier(.34,1.56,.64,1) 1.2s both;
+    }
+    html[lang="ar"] #wa-fab { right: auto; left: 24px; }
+    #wa-fab:hover { transform: scale(1.10); }
+    @keyframes waPop { from { opacity:0; transform:scale(0); } to { opacity:1; transform:scale(1); } }
+
+    /* ── RTL flip for nav underline ─────────── */
+    html[dir="rtl"] .nav-links a::after { left: auto; right: 0; }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     LANGUAGE BAR
+════════════════════════════════════════ -->
+<div id="lang-bar">
+  <button class="lang-btn active" id="btn-en" onclick="setLang('en')">🇬🇧 EN</button>
+  <button class="lang-btn"        id="btn-ar" onclick="setLang('ar')">🇩🇿 عربي</button>
+</div>
+
+<!-- ════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════ -->
+<nav id="nav">
+  <img class="nav-logo" src="IMG_7731.jpeg" alt="MyZina Logo"/>
+  <ul class="nav-links">
+    <li><a href="#hero"   data-en="Home"         data-ar="الرئيسية">Home</a></li>
+    <li><a href="#best"   data-en="Best Sellers"  data-ar="الأكثر مبيعاً">Best Sellers</a></li>
+    <li><a href="#social" data-en="Contact"       data-ar="تواصل معنا">Contact</a></li>
+  </ul>
+  <button class="ham" id="ham" aria-label="Menu"><i class="fa fa-bars"></i></button>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="#hero"   data-en="Home"         data-ar="الرئيسية">Home</a>
+  <a href="#best"   data-en="Best Sellers"  data-ar="الأكثر مبيعاً">Best Sellers</a>
+  <a href="#social" data-en="Contact"       data-ar="تواصل معنا">Contact</a>
+</div>
+
+<!-- ════════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<section id="hero">
+  <img class="hero-logo" src="IMG_7731.jpeg" alt="MyZina"/>
+
+  <h1 class="hero-title"
+      data-en="Traditional Algerian<br/><span>Gâteaux</span>"
+      data-ar="حلويات جزائرية<br/><span>تقليدية أصيلة</span>">
+    Traditional Algerian<br/><span>Gâteaux</span>
+  </h1>
+
+  <p class="hero-sub"
+     data-en="Homemade sweets made with love and authentic recipes — crafted for every special moment."
+     data-ar="حلويات منزلية مصنوعة بحب وبوصفات أصيلة — لكل لحظة خاصة ومميزة في حياتك.">
+    Homemade sweets made with love and authentic recipes — crafted for every special moment.
+  </p>
+
+  <a class="btn btn-gold hero-btn" href="https://wa.me/213XXXXXXXXX" target="_blank"
+     data-en='<i class="fab fa-whatsapp"></i> Order on WhatsApp'
+     data-ar='<i class="fab fa-whatsapp"></i> اطلب عبر واتساب'>
+    <i class="fab fa-whatsapp"></i> Order on WhatsApp
+  </a>
+</section>
+
+<!-- Wave -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 54" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,32 C360,64 1080,0 1440,32 L1440,54 L0,54 Z" fill="#fdf8f1"/>
+  </svg>
+</div>
+
+<!-- ════════════════════════════════════════
+     SLIDER
+════════════════════════════════════════ -->
+<section id="best">
+  <div class="sec-head sr">
+    <span class="sec-label"
+          data-en="Promotions & Picks"
+          data-ar="عروض ومنتجات مختارة">Promotions & Picks</span>
+    <h2 class="sec-title"
+        data-en="Best Sellers & Offers"
+        data-ar="الأكثر مبيعاً والعروض">Best Sellers & Offers</h2>
+    <div class="sec-rule"><span>✦</span></div>
+  </div>
+
+  <div class="slider-outer sr">
+    <div class="slides-track" id="track">
+
+      <!-- Slide 1 -->
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=75" alt="Best Seller"/>
+        <div class="slide-overlay"></div>
+        <div class="slide-body">
+          <span class="slide-tag"
+                data-en="⭐ Best Seller"
+                data-ar="⭐ الأكثر مبيعاً">⭐ Best Seller</span>
+          <h3 class="slide-title"
+              data-en="Our Classic Gâteaux"
+              data-ar="حلوياتنا الكلاسيكية">Our Classic Gâteaux</h3>
+          <p class="slide-desc"
+             data-en="The flavours everyone loves — Makroud, Baklawa & Kalb el-louz, made the traditional way."
+             data-ar="النكهات التي يحبها الجميع — مقروط، بقلاوة وقلب اللوز، مصنوعة بالطريقة التقليدية الأصيلة.">
+            The flavours everyone loves — Makroud, Baklawa & Kalb el-louz, made the traditional way.
+          </p>
+          <a class="slide-cta" href="https://wa.me/213XXXXXXXXX" target="_blank"
+             data-en='<i class="fab fa-whatsapp"></i> Order Now'
+             data-ar='<i class="fab fa-whatsapp"></i> اطلب الآن'>
+            <i class="fab fa-whatsapp"></i> Order Now
+          </a>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1548369937-47519962c11a?w=1200&q=75" alt="Aid Al Adha"/>
+        <div class="slide-overlay"></div>
+        <div class="slide-body">
+          <span class="slide-tag"
+                data-en="🌙 Aïd Al-Adha"
+                data-ar="🌙 عيد الأضحى">🌙 Aïd Al-Adha</span>
+          <h3 class="slide-title"
+              data-en="Eid Special Box"
+              data-ar="علبة عيد مميزة">Eid Special Box</h3>
+          <p class="slide-desc"
+             data-en="Celebrate with an exclusive festive assortment, beautifully packaged for your loved ones."
+             data-ar="احتفل بالعيد مع تشكيلة حصرية من الحلويات الفاخرة، معبأة بشكل جميل لأحبائك.">
+            Celebrate with an exclusive festive assortment, beautifully packaged for your loved ones.
+          </p>
+          <a class="slide-cta" href="https://wa.me/213XXXXXXXXX" target="_blank"
+             data-en='<i class="fab fa-whatsapp"></i> Order Yours'
+             data-ar='<i class="fab fa-whatsapp"></i> اطلب نسختك'>
+            <i class="fab fa-whatsapp"></i> Order Yours
+          </a>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1571506165871-ee72a35bc9d4?w=1200&q=75" alt="Promo"/>
+        <div class="slide-overlay"></div>
+        <div class="slide-body">
+          <span class="slide-tag"
+                data-en="🔥 Limited Offer"
+                data-ar="🔥 عرض محدود">🔥 Limited Offer</span>
+          <h3 class="slide-title"
+              data-en="Réduction du Moment"
+              data-ar="تخفيض اللحظة">Réduction du Moment</h3>
+          <p class="slide-desc"
+             data-en="This week only — 15% off all assorted boxes. Don't miss this sweet deal!"
+             data-ar="هذا الأسبوع فقط — خصم 15٪ على جميع علب التشكيلة. لا تفوّت هذا العرض الحلو!">
+            This week only — 15% off all assorted boxes. Don't miss this sweet deal!
+          </p>
+          <a class="slide-cta" href="https://wa.me/213XXXXXXXXX" target="_blank"
+             data-en='<i class="fab fa-whatsapp"></i> Grab Deal'
+             data-ar='<i class="fab fa-whatsapp"></i> استغل العرض'>
+            <i class="fab fa-whatsapp"></i> Grab Deal
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /track -->
+    <button class="sl-arrow sl-prev" id="slPrev"><i class="fa fa-chevron-left"></i></button>
+    <button class="sl-arrow sl-next" id="slNext"><i class="fa fa-chevron-right"></i></button>
+    <div class="sl-dots" id="slDots">
+      <button class="sl-dot on"></button>
+      <button class="sl-dot"></button>
+      <button class="sl-dot"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SOCIAL & CONTACT
+════════════════════════════════════════ -->
+<section id="social">
+  <div class="sec-head sr">
+    <span class="sec-label"
+          data-en="Stay Connected"
+          data-ar="ابقَ على تواصل">Stay Connected</span>
+    <h2 class="sec-title"
+        data-en="Find Us Online"
+        data-ar="تجدنا على الإنترنت">Find Us Online</h2>
+    <div class="sec-rule"><span>✦</span></div>
+  </div>
+
+  <div class="social-grid sr">
+    <a class="soc-btn sb-ig" href="https://instagram.com/yourpage" target="_blank"
+       data-en="Instagram" data-ar="إنستغرام">
+      <i class="fab fa-instagram"></i> <span>Instagram</span>
+    </a>
+    <a class="soc-btn sb-tt" href="https://tiktok.com/@yourpage" target="_blank"
+       data-en="TikTok" data-ar="تيك توك">
+      <i class="fab fa-tiktok"></i> <span>TikTok</span>
+    </a>
+    <a class="soc-btn sb-wa" href="https://wa.me/213XXXXXXXXX" target="_blank"
+       data-en="WhatsApp" data-ar="واتساب">
+      <i class="fab fa-whatsapp"></i> <span>WhatsApp</span>
+    </a>
+    <a class="soc-btn sb-web" href="https://yourwebsite.com" target="_blank"
+       data-en="Website" data-ar="الموقع الإلكتروني">
+      <i class="fa fa-globe"></i> <span>Website</span>
+    </a>
+    <a class="soc-btn sb-ph" href="tel:+213XXXXXXXXX"
+       data-en="+213 XXX XX XX XX" data-ar="+213 XXX XX XX XX">
+      <i class="fa fa-phone"></i> <span>+213 XXX XX XX XX</span>
+    </a>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer>
+  <img class="ft-logo" src="IMG_7731.jpeg" alt="MyZina"/>
+  <div class="ft-links">
+    <a href="#hero"   data-en="Home"         data-ar="الرئيسية">Home</a>
+    <a href="#best"   data-en="Best Sellers"  data-ar="الأكثر مبيعاً">Best Sellers</a>
+    <a href="#social" data-en="Contact"       data-ar="تواصل معنا">Contact</a>
+  </div>
+  <div class="ft-social">
+    <a href="https://instagram.com/yourpage" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://tiktok.com/@yourpage"   target="_blank"><i class="fab fa-tiktok"></i></a>
+    <a href="https://wa.me/213XXXXXXXXX"     target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://yourwebsite.com"        target="_blank"><i class="fa fa-globe"></i></a>
+  </div>
+  <p class="ft-copy"
+     data-en="© 2026 <em>MyZina Gâteaux Traditionnels</em> · Made with <em>♥</em> in Algeria"
+     data-ar="© 2026 <em>ميزينا للحلويات التقليدية</em> · صُنع بـ<em>♥</em> في الجزائر">
+    © 2026 <em>MyZina Gâteaux Traditionnels</em> · Made with <em>♥</em> in Algeria
+  </p>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a id="wa-fab" href="https://wa.me/213XXXXXXXXX" target="_blank" title="Order on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════ -->
+<script>
+  /* ── Language switcher ───────────────────── */
+  function setLang(lang) {
+    const html = document.documentElement;
+    html.setAttribute('lang', lang);
+    html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+    // Toggle active button
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+
+    // Update all data-en / data-ar elements
+    document.querySelectorAll('[data-en]').forEach(el => {
+      const val = el.getAttribute('data-' + lang);
+      if (!val) return;
+      // For elements that contain child nodes (like <span> inside <h1>), use innerHTML
+      if (val.includes('<')) {
+        el.innerHTML = val;
+      } else {
+        // For soc-btn: update the <span> child if present, else textContent
+        const span = el.querySelector('span');
+        if (span) { span.textContent = val; }
+        else { el.textContent = val; }
+      }
+    });
+
+    // Save preference
+    try { localStorage.setItem('myzina-lang', lang); } catch(e){}
+  }
+
+  // Restore saved language
+  try {
+    const saved = localStorage.getItem('myzina-lang');
+    if (saved === 'ar') setLang('ar');
+  } catch(e){}
+
+  /* ── Sticky nav shadow ───────────────────── */
+  const navEl = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    navEl.classList.toggle('scrolled', scrollY > 10);
+  });
+
+  /* ── Hamburger ───────────────────────────── */
+  const ham = document.getElementById('ham');
+  const mob = document.getElementById('mobileNav');
+  ham.addEventListener('click', () => {
+    mob.classList.toggle('open');
+    ham.innerHTML = mob.classList.contains('open')
+      ? '<i class="fa fa-times"></i>'
+      : '<i class="fa fa-bars"></i>';
+  });
+  mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mob.classList.remove('open');
+    ham.innerHTML = '<i class="fa fa-bars"></i>';
+  }));
+
+  /* ── Slider ──────────────────────────────── */
+  const track = document.getElementById('track');
+  const dots  = document.querySelectorAll('.sl-dot');
+  const TOTAL = 3;
+  let cur = 0, timer;
+
+  function go(n) {
+    cur = ((n % TOTAL) + TOTAL) % TOTAL;
+    track.style.transform = `translateX(-${cur * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('on', i === cur));
+  }
+  function reset() { clearInterval(timer); timer = setInterval(() => go(cur + 1), 4500); }
+
+  document.getElementById('slNext').addEventListener('click', () => { go(cur + 1); reset(); });
+  document.getElementById('slPrev').addEventListener('click', () => { go(cur - 1); reset(); });
+  dots.forEach((d, i) => d.addEventListener('click', () => { go(i); reset(); }));
+  reset();
+
+  /* ── Scroll reveal ───────────────────────── */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.sr').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
